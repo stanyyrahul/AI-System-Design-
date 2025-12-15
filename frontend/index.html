@@ -1,0 +1,19 @@
+
+<!DOCTYPE html>
+<html>
+<head><title>Second Brain AI</title></head>
+<body>
+<h2>Second Brain Chat</h2>
+<input id="q" placeholder="Ask something"/>
+<button onclick="ask()">Ask</button>
+<p id="a"></p>
+<script>
+async function ask(){
+ let q = document.getElementById("q").value;
+ let r = await fetch(`/ask?q=${q}`);
+ let j = await r.json();
+ document.getElementById("a").innerText = j.answer;
+}
+</script>
+</body>
+</html>
